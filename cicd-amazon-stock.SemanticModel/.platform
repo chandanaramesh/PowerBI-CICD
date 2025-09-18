@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "cicd-amazon-stock"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8635a4fe-eb8e-447d-9ed3-5015cb7d378e"
+  }
+}

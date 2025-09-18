@@ -1,0 +1,82 @@
+table AMZN_1997-05-15_2025-09-14
+	lineageTag: a8324f07-49aa-4d34-b162-96fe56a69adf
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d7ffb329-bbc3-4323-b8ec-a0c80a6f93bb
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column open
+		dataType: string
+		lineageTag: d9dc8f52-4b44-495f-80d7-08e45a8c571d
+		summarizeBy: none
+		sourceColumn: open
+
+		annotation SummarizationSetBy = Automatic
+
+	column high
+		dataType: double
+		lineageTag: 66440513-3e66-4180-9743-eb08de881bd0
+		summarizeBy: sum
+		sourceColumn: high
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column low
+		dataType: string
+		lineageTag: 806f2853-a0be-4300-9afe-89645c2fa310
+		summarizeBy: none
+		sourceColumn: low
+
+		annotation SummarizationSetBy = Automatic
+
+	column close
+		dataType: string
+		lineageTag: 869136ac-bbea-44f6-a15e-9ad0ca68b2f1
+		summarizeBy: none
+		sourceColumn: close
+
+		annotation SummarizationSetBy = Automatic
+
+	column adj_close
+		dataType: string
+		lineageTag: e1832148-21cb-42a4-b23b-47ecc58b231c
+		summarizeBy: none
+		sourceColumn: adj_close
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume
+		dataType: string
+		lineageTag: 2bd9d9fb-9c13-4bc7-9503-e7b7b8f728f4
+		summarizeBy: none
+		sourceColumn: volume
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AMZN_1997-05-15_2025-09-14 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\chramesh\Downloads\archive\AMZN_1997-05-15_2025-09-14.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"open", type text}, {"high", type text}, {"low", type text}, {"close", type text}, {"adj_close", type text}, {"volume", type text}}),
+				    #"Sorted Rows" = Table.Sort(#"Changed Type",{{"date", Order.Descending}}),
+				    #"Removed Bottom Rows" = Table.RemoveLastN(#"Sorted Rows",200)
+				in
+				    #"Removed Bottom Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,18 @@
+model Model
+	culture: en-IE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["AMZN_1997-05-15_2025-09-14"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table AMZN_1997-05-15_2025-09-14
+
+ref cultureInfo en-IE
+
